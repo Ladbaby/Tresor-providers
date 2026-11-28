@@ -18,6 +18,7 @@
     },
     "models": [
       "gemini-3.8-flash"
-    ]
+    ],
+    "console": "https://aistudio.google.com/apikey"
   }
 }

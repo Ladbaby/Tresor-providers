@@ -24,6 +24,7 @@
     "models": [
       "LongCat-2.0",
       "LongCat-2.5-Preview"
-    ]
+    ],
+    "console": "https://longcat.chat/platform/api_keys"
   }
 }

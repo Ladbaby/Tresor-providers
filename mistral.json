@@ -21,6 +21,7 @@
       "mistral-medium-latest",
       "mistral-small-2506",
       "devstral-latest"
-    ]
+    ],
+    "console": "https://console.mistral.ai"
   }
 }

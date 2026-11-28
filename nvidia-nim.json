@@ -20,6 +20,7 @@
       "moonshotai/kimi-k2.6",
       "z-ai/glm-5.3-flash",
       "openai/gpt-oss-20b"
-    ]
+    ],
+    "console": "https://build.nvidia.com"
   }
 }

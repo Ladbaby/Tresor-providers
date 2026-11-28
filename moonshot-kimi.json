@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "moonshot-kimi",
-  "version": 3,
+  "version": 4,
   "name": "Moonshot Kimi",
   "icon": "kimi",
   "category": "official",
@@ -76,6 +76,16 @@
           "k3.1-pro"
         ]
       }
+    ],
+    "console": "https://platform.moonshot.ai/console",
+    "quota": {
+      "url": "/v1/users/me/balance",
+      "balance": "$data.available_balance"
+    }
+  },
+  "requires": {
+    "features": [
+      "quota"
     ]
   }
 }

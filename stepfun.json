@@ -53,6 +53,7 @@
           "step-3.5-flash"
         ]
       }
-    ]
+    ],
+    "console": "https://platform.stepfun.com/interface-key"
   }
 }

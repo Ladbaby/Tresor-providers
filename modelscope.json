@@ -21,6 +21,7 @@
       "deepseek-ai/DeepSeek-V4.1-Flash",
       "Qwen/Qwen3.5-397B-A17B",
       "MiniMax/MiniMax-M3"
-    ]
+    ],
+    "console": "https://modelscope.cn/my/myaccesstoken"
   }
 }

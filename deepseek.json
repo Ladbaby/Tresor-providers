@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "deepseek",
-  "version": 1,
+  "version": 2,
   "name": "DeepSeek",
   "icon": "deepseek-color",
   "category": "official",
@@ -24,6 +24,16 @@
     "models": [
       "deepseek-flash",
       "deepseek-v4-pro"
+    ],
+    "console": "https://platform.deepseek.com/top_up",
+    "quota": {
+      "url": "/user/balance",
+      "balance": "$balance_infos.0.total_balance"
+    }
+  },
+  "requires": {
+    "features": [
+      "quota"
     ]
   }
 }

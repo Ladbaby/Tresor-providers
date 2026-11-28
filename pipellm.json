@@ -17,6 +17,7 @@
     "auth": {
       "type": "api_key"
     },
-    "models": []
+    "models": [],
+    "console": "https://pipellm.com"
   }
 }

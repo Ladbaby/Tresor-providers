@@ -46,6 +46,7 @@
           "anthropic": "https://cn.yylx.io/anthropic"
         }
       }
-    ]
+    ],
+    "console": "https://api.yylx.xyz"
   }
 }

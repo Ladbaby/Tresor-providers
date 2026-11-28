@@ -16,7 +16,8 @@
     "auth": {
       "type": "api_key"
     },
-    "models": []
+    "models": [],
+    "console": "https://opencode.ai/auth"
   },
   "plugins": [
     {

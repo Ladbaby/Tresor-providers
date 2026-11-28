@@ -43,6 +43,7 @@
           "anthropic": "https://api.modelarts-maas.com/anthropic"
         }
       }
-    ]
+    ],
+    "console": "https://console.huaweicloud.com/modelarts"
   }
 }

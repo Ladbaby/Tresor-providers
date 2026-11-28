@@ -134,6 +134,7 @@
           "glm-5.3"
         ]
       }
-    ]
+    ],
+    "console": "https://bailian.console.aliyun.com"
   }
 }

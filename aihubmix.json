@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "aihubmix",
-  "version": 1,
+  "version": 2,
   "name": "AiHubMix",
   "icon": "aihubmix-color",
   "summary": {
@@ -17,6 +17,16 @@
     "auth": {
       "type": "api_key"
     },
-    "models": []
+    "models": [],
+    "console": "https://console.aihubmix.com",
+    "quota": {
+      "url": "/user/balance",
+      "balance": "$balance_infos.0.total_balance"
+    }
+  },
+  "requires": {
+    "features": [
+      "quota"
+    ]
   }
 }

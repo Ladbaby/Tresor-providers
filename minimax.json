@@ -44,6 +44,7 @@
     ],
     "format_urls": {
       "anthropic": "https://api.minimax.io/anthropic"
-    }
+    },
+    "console": "https://platform.minimaxi.com/user-center/basic-information"
   }
 }

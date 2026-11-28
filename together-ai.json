@@ -15,6 +15,7 @@
     "auth": {
       "type": "api_key"
     },
-    "models": []
+    "models": [],
+    "console": "https://api.together.ai/settings/projects"
   }
 }

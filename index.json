@@ -1,6 +1,6 @@
 {
   "schema": "tresor-provider-catalog-v1",
-  "updated": "2026-11-05T13:09:13Z",
+  "updated": "2026-11-28T03:19:40Z",
   "entries": [
     {
       "id": "302ai",
@@ -17,12 +17,15 @@
       "id": "aihubmix",
       "name": "AiHubMix",
       "icon": "aihubmix-color",
-      "version": 1,
+      "version": 2,
       "category": "other",
       "summary": {
         "en": "AiHubMix's relay."
       },
-      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/aihubmix.json"
+      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/aihubmix.json",
+      "features": [
+        "quota"
+      ]
     },
     {
       "id": "qwen",
@@ -269,12 +272,15 @@
       "id": "deepseek",
       "name": "DeepSeek",
       "icon": "deepseek-color",
-      "version": 1,
+      "version": 2,
       "category": "official",
       "summary": {
         "en": "DeepSeek's own API."
       },
-      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/deepseek.json"
+      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/deepseek.json",
+      "features": [
+        "quota"
+      ]
     },
     {
       "id": "fireworks",
@@ -421,12 +427,15 @@
       "id": "moonshot-kimi",
       "name": "Moonshot Kimi",
       "icon": "kimi",
-      "version": 3,
+      "version": 4,
       "category": "official",
       "summary": {
         "en": "Kimi models from Moonshot."
       },
       "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/moonshot-kimi.json",
+      "features": [
+        "quota"
+      ],
       "regions": [
         {
           "id": "global",
@@ -585,12 +594,15 @@
       "id": "siliconflow",
       "name": "SiliconFlow",
       "icon": "siliconcloud-color",
-      "version": 1,
+      "version": 2,
       "category": "other",
       "summary": {
         "en": "SiliconFlow's inference API."
       },
       "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/siliconflow.json",
+      "features": [
+        "quota"
+      ],
       "regions": [
         {
           "id": "cn",

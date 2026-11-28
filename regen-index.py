@@ -44,8 +44,11 @@ FORBIDDEN_KEYS = {
 # there; without this list it would pass here and fail for the user.
 PROFILE_KEYS = {"schema", "id", "version", "name", "icon", "category", "summary",
                 "provider", "plugins", "aliases", "requires"}
+# "quota" and "console" let a recipe carry what is knowable about a vendor:
+# where its balance is reported and where a user manages the account. Both are
+# public facts, and shipping them means no user has to rediscover them.
 PROVIDER_KEYS = {"base_url", "api_formats", "format_urls", "format_paths", "auth",
-                 "models", "regions"}
+                 "models", "regions", "quota", "console"}
 REGION_KEYS = {"id", "name", "base_url", "api_formats", "format_urls", "format_paths",
                "models", "unknown_models"}
 AUTH_KEYS = {
@@ -57,6 +60,12 @@ AUTH_KEYS = {
     "default_token_lifetime_secs", "persist_discovered_endpoints",
 }
 PLUGIN_KEYS = {"id", "version", "config", "url", "sha256"}
+QUOTA_KEYS = {"url", "balance", "currency", "scale", "windows"}
+QUOTA_WINDOW_KEYS = {"name", "used", "limit", "resets_at", "invert", "unit"}
+# Mirrors QuotaPath in config/quota.go: `$` money, `%` a 0-100 share, digits an
+# index. Anything else — arithmetic, funcs, wildcards — is refused at parse time
+# so a malformed declaration fails here rather than showing a blank balance.
+QUOTA_PATH = re.compile(r"^(\$|%)?[A-Za-z0-9_]+(\.[A-Za-z0-9_]+|\.[0-9]+)*\$?$")
 ALIAS_KEYS = {"input_model_id", "output_model_id", "is_regex"}
 REQUIRES_KEYS = {"features", "min_version"}
 
@@ -146,6 +155,54 @@ def validate_region(region, provider, index: int) -> str | None:
     return None
 
 
+def validate_quota(quota, where: str) -> str | None:
+    """Mirror QuotaCfg.Validate so a published declaration is one a daemon accepts."""
+    if quota is None:
+        return None
+    if not isinstance(quota, dict):
+        return f"{where} must be an object"
+    bad = _finding(quota, QUOTA_KEYS, where)
+    if bad:
+        return bad
+    if not isinstance(quota.get("url"), str) or not quota["url"].strip():
+        return f"{where}.url is required"
+    if "balance" in quota:
+        bal = quota["balance"]
+        if not isinstance(bal, str) or not bal.strip():
+            return f"{where}.balance must be a non-empty string"
+        if not QUOTA_PATH.match(bal):
+            return (f"{where}.balance {bal!r} is not a supported path; "
+                    f"use a dotted field path like $balance_infos.0.total_balance")
+    for key in ("currency",):
+        if key in quota and not isinstance(quota[key], str):
+            return f"{where}.{key} must be a string"
+    if "scale" in quota and not isinstance(quota["scale"], (int, float)):
+        return f"{where}.scale must be a number"
+    windows = quota.get("windows") or []
+    if not isinstance(windows, list):
+        return f"{where}.windows must be a list"
+    for i, w in enumerate(windows):
+        ww = f"{where}.windows[{i}]"
+        if not isinstance(w, dict):
+            return f"{ww} must be an object"
+        bad = _finding(w, QUOTA_WINDOW_KEYS, ww)
+        if bad:
+            return bad
+        if not isinstance(w.get("name"), str) or not w["name"].strip():
+            return f"{ww}.name is required"
+        if not isinstance(w.get("used"), str) or not QUOTA_PATH.match(w["used"]):
+            return f"{ww}.used must be a supported path"
+        if "resets_at" in w and (not isinstance(w["resets_at"], str)
+                                 or not QUOTA_PATH.match(w["resets_at"])):
+            return f"{ww}.resets_at must be a supported path"
+        if "invert" in w and not isinstance(w["invert"], bool):
+            return f"{ww}.invert must be a boolean"
+        for key in ("limit", "unit"):
+            if key in w and not isinstance(w[key], str):
+                return f"{ww}.{key} must be a string"
+    return None
+
+
 def validate_profile(profile, path: str) -> str | None:
     """Validate one recipe. Returns the first problem, or None when it is installable."""
     if not isinstance(profile, dict):
@@ -185,6 +242,18 @@ def validate_profile(profile, path: str) -> str | None:
     bad = _finding(provider, PROVIDER_KEYS, "provider")
     if bad:
         return bad
+
+    err = validate_quota(provider.get("quota"), "provider.quota")
+    if err:
+        return err
+
+    console = provider.get("console")
+    if console is not None:
+        if not isinstance(console, str):
+            return "provider.console must be a string"
+        u = urlparse(console.strip()) if console.strip() else None
+        if u is None or u.scheme != "https" or not u.netloc:
+            return f"provider.console must be an https URL, got {console!r}"
 
     regions = provider.get("regions") or []
     if not isinstance(regions, list):

@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "siliconflow",
-  "version": 1,
+  "version": 2,
   "name": "SiliconFlow",
   "icon": "siliconcloud-color",
   "summary": {
@@ -27,6 +27,16 @@
         "name": "Global",
         "base_url": "https://api.siliconflow.com"
       }
+    ],
+    "console": "https://cloud.siliconflow.cn/account/ak",
+    "quota": {
+      "url": "/v1/user/info",
+      "balance": "$data.balance"
+    }
+  },
+  "requires": {
+    "features": [
+      "quota"
     ]
   }
 }
