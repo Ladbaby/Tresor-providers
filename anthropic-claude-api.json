@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "anthropic-claude-api",
-  "version": 1,
+  "version": 2,
   "name": "Anthropic Claude API",
   "icon": "claude-color",
   "category": "official",
@@ -20,6 +20,6 @@
       "claude-sonnet-5",
       "claude-haiku-4-5"
     ],
-    "console": "https://console.anthropic.com/settings/keys"
+    "console": "https://platform.claude.com/settings/keys"
   }
 }

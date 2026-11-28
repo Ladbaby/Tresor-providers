@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "command-code",
-  "version": 1,
+  "version": 2,
   "name": "Command Code",
   "icon": "commandcode",
   "summary": {
@@ -17,7 +17,6 @@
     "auth": {
       "type": "api_key"
     },
-    "models": [],
-    "console": "https://commandcode.ai"
+    "models": []
   }
 }

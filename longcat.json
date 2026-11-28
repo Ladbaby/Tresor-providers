@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "longcat",
-  "version": 1,
+  "version": 2,
   "name": "LongCat",
   "icon": "longcat",
   "category": "official",
@@ -24,7 +24,6 @@
     "models": [
       "LongCat-2.0",
       "LongCat-2.5-Preview"
-    ],
-    "console": "https://longcat.chat/platform/api_keys"
+    ]
   }
 }

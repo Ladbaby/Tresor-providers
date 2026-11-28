@@ -1,12 +1,12 @@
 {
   "schema": "tresor-provider-catalog-v1",
-  "updated": "2026-11-28T03:19:40Z",
+  "updated": "2026-11-28T04:53:18Z",
   "entries": [
     {
       "id": "302ai",
       "name": "302.AI",
       "icon": "ai302-color",
-      "version": 1,
+      "version": 2,
       "category": "other",
       "summary": {
         "en": "302.AI's relay."
@@ -17,7 +17,7 @@
       "id": "aihubmix",
       "name": "AiHubMix",
       "icon": "aihubmix-color",
-      "version": 2,
+      "version": 3,
       "category": "other",
       "summary": {
         "en": "AiHubMix's relay."
@@ -31,7 +31,7 @@
       "id": "qwen",
       "name": "Alibaba Qwen",
       "icon": "qwen-color",
-      "version": 2,
+      "version": 3,
       "category": "official",
       "summary": {
         "en": "Alibaba's Qwen models on Model Studio and Qwen Cloud, plus the Token Plan subscriptions."
@@ -203,7 +203,7 @@
       "id": "anthropic-claude-api",
       "name": "Anthropic Claude API",
       "icon": "claude-color",
-      "version": 1,
+      "version": 2,
       "category": "official",
       "summary": {
         "en": "Claude models over Anthropic's native Messages API, pay as you go."
@@ -250,7 +250,7 @@
       "id": "clinepass",
       "name": "ClinePass",
       "icon": "cline",
-      "version": 1,
+      "version": 2,
       "category": "other",
       "summary": {
         "en": "Cline's plan for open coding models."
@@ -261,7 +261,7 @@
       "id": "command-code",
       "name": "Command Code",
       "icon": "commandcode",
-      "version": 1,
+      "version": 2,
       "category": "other",
       "summary": {
         "en": "Command Code's Provider API."
@@ -286,7 +286,7 @@
       "id": "fireworks",
       "name": "Fireworks",
       "icon": "fireworks-color",
-      "version": 1,
+      "version": 2,
       "category": "other",
       "summary": {
         "en": "Fireworks AI's inference API for open models."
@@ -340,7 +340,7 @@
       "id": "kilo-gateway",
       "name": "Kilo Gateway",
       "icon": "kilocode",
-      "version": 1,
+      "version": 2,
       "category": "other",
       "summary": {
         "en": "Kilo Code's gateway, at the OpenRouter-style API its own clients use."
@@ -362,7 +362,7 @@
       "id": "longcat",
       "name": "LongCat",
       "icon": "longcat",
-      "version": 1,
+      "version": 2,
       "category": "official",
       "summary": {
         "en": "Meituan's LongCat platform."
@@ -427,7 +427,7 @@
       "id": "moonshot-kimi",
       "name": "Moonshot Kimi",
       "icon": "kimi",
-      "version": 4,
+      "version": 5,
       "category": "official",
       "summary": {
         "en": "Kimi models from Moonshot."
@@ -583,7 +583,7 @@
       "id": "pipellm",
       "name": "PipeLLM",
       "icon": "dummy",
-      "version": 1,
+      "version": 2,
       "category": "other",
       "summary": {
         "en": "PipeLLM's relay."
@@ -618,7 +618,7 @@
       "id": "stepfun",
       "name": "StepFun",
       "icon": "stepfun-color",
-      "version": 1,
+      "version": 2,
       "category": "official",
       "summary": {
         "en": "StepFun's Step models."
@@ -799,7 +799,7 @@
       "id": "yylx",
       "name": "yylx",
       "icon": "dummy",
-      "version": 1,
+      "version": 2,
       "category": "other",
       "summary": {
         "en": "yylx relay, with automatic, global and China endpoints."

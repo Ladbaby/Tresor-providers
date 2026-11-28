@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "fireworks",
-  "version": 1,
+  "version": 2,
   "name": "Fireworks",
   "icon": "fireworks-color",
   "summary": {
@@ -16,6 +16,6 @@
       "type": "api_key"
     },
     "models": [],
-    "console": "https://fireworks.ai/account/api-keys"
+    "console": "https://app.fireworks.ai/account/api-keys"
   }
 }

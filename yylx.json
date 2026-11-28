@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "yylx",
-  "version": 1,
+  "version": 2,
   "name": "yylx",
   "icon": "dummy",
   "summary": {
@@ -46,7 +46,6 @@
           "anthropic": "https://cn.yylx.io/anthropic"
         }
       }
-    ],
-    "console": "https://api.yylx.xyz"
+    ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "stepfun",
-  "version": 1,
+  "version": 2,
   "name": "StepFun",
   "icon": "stepfun-color",
   "category": "official",
@@ -53,7 +53,6 @@
           "step-3.5-flash"
         ]
       }
-    ],
-    "console": "https://platform.stepfun.com/interface-key"
+    ]
   }
 }

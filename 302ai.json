@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "302ai",
-  "version": 1,
+  "version": 2,
   "name": "302.AI",
   "icon": "ai302-color",
   "summary": {
@@ -17,7 +17,6 @@
     "auth": {
       "type": "api_key"
     },
-    "models": [],
-    "console": "https://dash.302.ai"
+    "models": []
   }
 }

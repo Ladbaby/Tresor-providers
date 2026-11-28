@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "pipellm",
-  "version": 1,
+  "version": 2,
   "name": "PipeLLM",
   "icon": "dummy",
   "summary": {
@@ -17,7 +17,6 @@
     "auth": {
       "type": "api_key"
     },
-    "models": [],
-    "console": "https://pipellm.com"
+    "models": []
   }
 }

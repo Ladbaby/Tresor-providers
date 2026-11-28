@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "clinepass",
-  "version": 1,
+  "version": 2,
   "name": "ClinePass",
   "icon": "cline",
   "summary": {
@@ -22,7 +22,6 @@
       "cline-pass/kimi-k3",
       "cline-pass/deepseek-v4-pro",
       "cline-pass/qwen3.8-max"
-    ],
-    "console": "https://cline.bot"
+    ]
   }
 }

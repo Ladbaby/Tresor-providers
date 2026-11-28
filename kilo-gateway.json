@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "kilo-gateway",
-  "version": 1,
+  "version": 2,
   "name": "Kilo Gateway",
   "icon": "kilocode",
   "summary": {
@@ -18,6 +18,6 @@
       "type": "api_key"
     },
     "models": [],
-    "console": "https://kilocode.ai"
+    "console": "https://app.kilo.ai"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "qwen",
-  "version": 2,
+  "version": 3,
   "name": "Alibaba Qwen",
   "icon": "qwen-color",
   "category": "official",
@@ -134,7 +134,6 @@
           "glm-5.3"
         ]
       }
-    ],
-    "console": "https://bailian.console.aliyun.com"
+    ]
   }
 }
