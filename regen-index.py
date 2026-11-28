@@ -50,7 +50,7 @@ PROFILE_KEYS = {"schema", "id", "version", "name", "icon", "category", "summary"
 PROVIDER_KEYS = {"base_url", "api_formats", "format_urls", "format_paths", "auth",
                  "models", "regions", "quota", "console"}
 REGION_KEYS = {"id", "name", "base_url", "api_formats", "format_urls", "format_paths",
-               "models", "unknown_models"}
+               "models", "unknown_models", "console"}
 AUTH_KEYS = {
     "type", "flow", "client_id", "authorization_url", "token_url", "discovery_url",
     "redirect_port", "redirect_path", "device_auth_url", "device_token_url",
@@ -137,6 +137,14 @@ def validate_region(region, provider, index: int) -> str | None:
     bad = _finding(region, REGION_KEYS, where)
     if bad:
         return bad
+
+    rc = region.get("console")
+    if rc is not None:
+        if not isinstance(rc, str):
+            return f"{where}.console must be a string"
+        u = urlparse(rc.strip()) if rc.strip() else None
+        if u is None or u.scheme != "https" or not u.netloc:
+            return f"{where}.console must be an https URL, got {rc!r}"
 
     rid = region.get("id")
     if not isinstance(rid, str) or not rid.strip():

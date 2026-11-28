@@ -1,6 +1,6 @@
 {
   "schema": "tresor-provider-catalog-v1",
-  "updated": "2026-11-28T04:53:18Z",
+  "updated": "2026-11-28T07:23:42Z",
   "entries": [
     {
       "id": "302ai",
@@ -28,16 +28,24 @@
       ]
     },
     {
-      "id": "qwen",
+      "id": "alibaba-qwen",
       "name": "Alibaba Qwen",
       "icon": "qwen-color",
-      "version": 3,
+      "version": 4,
       "category": "official",
       "summary": {
-        "en": "Alibaba's Qwen models on Model Studio and Qwen Cloud, plus the Token Plan subscriptions."
+        "en": "Alibaba's Qwen models on Model Studio, Qwen Cloud and Qianwen AI."
       },
-      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/qwen.json",
+      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/alibaba-qwen.json",
       "regions": [
+        {
+          "id": "plan",
+          "name": "Qianwen AI · Token Plan"
+        },
+        {
+          "id": "qianwen-api",
+          "name": "Qianwen AI · API Key"
+        },
         {
           "id": "singapore",
           "name": "Model Studio · Singapore"
@@ -55,40 +63,12 @@
           "name": "Model Studio · US Virginia"
         },
         {
-          "id": "ap-southeast-1",
-          "name": "Qwen Cloud · Singapore"
-        },
-        {
-          "id": "us-east-1",
-          "name": "Qwen Cloud · US East"
-        },
-        {
-          "id": "eu-central-1",
-          "name": "Qwen Cloud · Europe"
-        },
-        {
-          "id": "ap-northeast-1",
-          "name": "Qwen Cloud · Japan"
-        },
-        {
-          "id": "cn-hongkong",
-          "name": "Qwen Cloud · Hong Kong"
-        },
-        {
-          "id": "cn-beijing",
-          "name": "Qwen Cloud · Beijing"
-        },
-        {
-          "id": "plan",
-          "name": "Token Plan · Singapore"
-        },
-        {
           "id": "plan-cloud",
-          "name": "Token Plan · Qwen Cloud"
+          "name": "Qwen Cloud · Token Plan"
         },
         {
           "id": "plan-bailian",
-          "name": "Token Plan · Bailian"
+          "name": "Bailian · Token Plan"
         }
       ]
     },
