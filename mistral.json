@@ -10,6 +10,7 @@
   },
   "provider": {
     "base_url": "https://api.mistral.ai",
+    "console": "https://console.mistral.ai/api-keys",
     "api_formats": [
       "openai"
     ],

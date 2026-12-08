@@ -10,6 +10,7 @@
   },
   "provider": {
     "base_url": "https://api.modelarts-maas.com/plan/v2",
+    "console": "https://console.huaweicloud.com/modelarts/?#/model-studio/authmanage",
     "api_formats": [
       "openai",
       "anthropic"

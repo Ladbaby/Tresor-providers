@@ -9,6 +9,7 @@
   },
   "provider": {
     "base_url": "https://openrouter.ai/api",
+    "console": "https://openrouter.ai/keys",
     "api_formats": [
       "openai",
       "openai_responses",

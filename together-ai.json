@@ -9,6 +9,7 @@
   },
   "provider": {
     "base_url": "https://api.together.xyz",
+    "console": "https://api.together.ai/settings/api-keys",
     "api_formats": [
       "openai"
     ],

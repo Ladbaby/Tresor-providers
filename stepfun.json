@@ -10,6 +10,7 @@
   },
   "provider": {
     "base_url": "https://api.stepfun.ai/step_plan",
+    "console": "https://platform.stepfun.ai/interface-key",
     "api_formats": [
       "openai",
       "openai_responses",
@@ -42,12 +43,14 @@
       {
         "id": "plan-cn",
         "name": "Step Plan · China",
-        "base_url": "https://api.stepfun.com/step_plan"
+        "base_url": "https://api.stepfun.com/step_plan",
+        "console": "https://platform.stepfun.com/interface-key"
       },
       {
         "id": "api-cn",
         "name": "Pay as you go · China",
         "base_url": "https://api.stepfun.com",
+        "console": "https://platform.stepfun.com/interface-key",
         "models": [
           "step-3.7-flash",
           "step-3.5-flash"

@@ -9,6 +9,7 @@
   },
   "provider": {
     "base_url": "https://integrate.api.nvidia.com",
+    "console": "https://build.nvidia.com/settings/api-keys",
     "api_formats": [
       "openai"
     ],

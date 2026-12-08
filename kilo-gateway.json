@@ -9,6 +9,7 @@
   },
   "provider": {
     "base_url": "https://api.kilo.ai/api/openrouter",
+    "console": "https://app.kilo.ai",
     "api_formats": [
       "openai",
       "openai_responses",

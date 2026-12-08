@@ -9,6 +9,7 @@
   },
   "provider": {
     "base_url": "https://ollama.com",
+    "console": "https://ollama.com/settings/keys",
     "api_formats": [
       "openai",
       "openai_responses",

@@ -9,6 +9,7 @@
   },
   "provider": {
     "base_url": "https://api.fireworks.ai/inference",
+    "console": "https://app.fireworks.ai/settings/users/api-keys",
     "api_formats": [
       "openai"
     ],

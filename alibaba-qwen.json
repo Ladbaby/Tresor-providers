@@ -32,73 +32,73 @@
         "id": "plan",
         "name": "Qianwen AI · Token Plan",
         "base_url": "https://token-plan.maas.qianwenaiapi.com/compatible-mode",
-				"console": "https://platform.qianwenai.com/home",
-				"format_urls": {
-					"anthropic": "https://token-plan.maas.qianwenaiapi.com/apps/anthropic"
-				}
+        "console": "https://platform.qianwenai.com/home/analytics/token-plan/individual",
+        "format_urls": {
+          "anthropic": "https://token-plan.maas.qianwenaiapi.com/apps/anthropic"
+        }
       },
-			{
+      {
         "id": "qianwen-api",
         "name": "Qianwen AI · API Key",
         "base_url": "https://maas.qianwenaiapi.com/compatible-mode",
-				"console": "https://platform.qianwenai.com/home",
-				"format_urls": {
-					"anthropic": "https://maas.qianwenaiapi.com/apps/anthropic"
-				}
+        "console": "https://platform.qianwenai.com/home/api-keys",
+        "format_urls": {
+          "anthropic": "https://maas.qianwenaiapi.com/apps/anthropic"
+        }
       },
       {
         "id": "singapore",
         "name": "Model Studio · Singapore",
         "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode",
-        "console": "https://bailian.console.aliyun.com",
-				"format_urls": {
-					"anthropic": "https://dashscope-intl.aliyuncs.com/apps/anthropic"
-				}
+        "console": "https://modelstudio.console.alibabacloud.com/?tab=playground#/api-key",
+        "format_urls": {
+          "anthropic": "https://dashscope-intl.aliyuncs.com/apps/anthropic"
+        }
       },
       {
         "id": "beijing",
         "name": "Model Studio · Beijing",
         "base_url": "https://dashscope.aliyuncs.com/compatible-mode",
-        "console": "https://bailian.console.aliyun.com",
-				"format_urls": {
-					"anthropic": "https://dashscope.aliyuncs.com/apps/anthropic"
-				}
+        "console": "https://bailian.console.aliyun.com/?tab=model#/api-key",
+        "format_urls": {
+          "anthropic": "https://dashscope.aliyuncs.com/apps/anthropic"
+        }
       },
       {
         "id": "hong-kong",
         "name": "Model Studio · Hong Kong",
         "base_url": "https://cn-hongkong.dashscope.aliyuncs.com/compatible-mode",
-        "console": "https://bailian.console.aliyun.com",
-				"format_urls": {
-					"anthropic": "https://cn-hongkong.dashscope.aliyuncs.com/apps/anthropic"
-				}
+        "console": "https://modelstudio.console.alibabacloud.com/?tab=playground#/api-key",
+        "format_urls": {
+          "anthropic": "https://cn-hongkong.dashscope.aliyuncs.com/apps/anthropic"
+        }
       },
       {
         "id": "us-virginia",
         "name": "Model Studio · US Virginia",
         "base_url": "https://dashscope-us.aliyuncs.com/compatible-mode",
-        "console": "https://bailian.console.aliyun.com",
-				"format_urls": {
-					"anthropic": "https://dashscope-us.aliyuncs.com/apps/anthropic"
-				}
+        "console": "https://modelstudio.console.alibabacloud.com/?tab=playground#/api-key",
+        "format_urls": {
+          "anthropic": "https://dashscope-us.aliyuncs.com/apps/anthropic"
+        }
       },
       {
         "id": "plan-cloud",
         "name": "Qwen Cloud · Token Plan",
         "base_url": "https://token-plan.maas.qwencloudapi.com/compatible-mode",
-        "console": "https://platform.qianwenai.com/home",
-				"format_urls": {
-					"anthropic": "https://token-plan.maas.qwencloudapi.com/apps/anthropic"
-				}
+        "console": "https://home.qwencloud.com/analytics/token-plan/individual",
+        "format_urls": {
+          "anthropic": "https://token-plan.maas.qwencloudapi.com/apps/anthropic"
+        }
       },
       {
         "id": "plan-bailian",
         "name": "Bailian · Token Plan",
         "base_url": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode",
-        "console": "https://bailian.console.aliyun.com",
-				"format_urls": {
-					"anthropic": "https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic"
-				}
+        "console": "https://bailian.console.aliyun.com/cn-beijing/subscription/token-plan/personal",
+        "format_urls": {
+          "anthropic": "https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic"
+        }
       }
     ]
   }

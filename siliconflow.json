@@ -9,6 +9,7 @@
   },
   "provider": {
     "base_url": "https://api.siliconflow.cn",
+    "console": "https://cloud.siliconflow.cn/account/ak",
     "api_formats": [
       "openai"
     ],
@@ -25,7 +26,8 @@
       {
         "id": "intl",
         "name": "Global",
-        "base_url": "https://api.siliconflow.com"
+        "base_url": "https://api.siliconflow.com",
+        "console": "https://cloud.siliconflow.com/account/ak"
       }
     ],
     "console": "https://cloud.siliconflow.cn/account/ak",

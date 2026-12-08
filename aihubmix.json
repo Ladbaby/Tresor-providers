@@ -9,6 +9,7 @@
   },
   "provider": {
     "base_url": "https://aihubmix.com",
+    "console": "https://console.aihubmix.com/token",
     "api_formats": [
       "openai",
       "openai_responses",

@@ -10,6 +10,7 @@
   },
   "provider": {
     "base_url": "https://token-plan-cn.xiaomimimo.com",
+    "console": "https://platform.xiaomimimo.com/token-plan",
     "api_formats": [
       "openai",
       "openai_responses",

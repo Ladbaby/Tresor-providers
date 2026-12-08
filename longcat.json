@@ -10,6 +10,7 @@
   },
   "provider": {
     "base_url": "https://api.longcat.chat/openai",
+    "console": "https://longcat.chat/platform/api_keys",
     "api_formats": [
       "openai",
       "openai_responses",

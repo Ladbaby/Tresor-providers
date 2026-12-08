@@ -9,6 +9,7 @@
   },
   "provider": {
     "base_url": "https://opencode.ai/zen/go",
+    "console": "https://opencode.ai/auth",
     "api_formats": [
       "openai",
       "anthropic"

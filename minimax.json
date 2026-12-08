@@ -10,6 +10,7 @@
   },
   "provider": {
     "base_url": "https://api.minimax.io",
+    "console": "https://platform.minimax.io/user-center/basic-information/interface-key",
     "api_formats": [
       "openai",
       "openai_responses",
@@ -37,6 +38,7 @@
         "id": "cn",
         "name": "China",
         "base_url": "https://api.minimaxi.com",
+        "console": "https://platform.minimaxi.com/user-center/basic-information/interface-key",
         "format_urls": {
           "anthropic": "https://api.minimaxi.com/anthropic"
         }

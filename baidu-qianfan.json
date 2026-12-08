@@ -10,6 +10,7 @@
   },
   "provider": {
     "base_url": "https://qianfan.baidubce.com/v2/tokenplan/personal",
+    "console": "https://console.bce.baidu.com/qianfan/resource/token-plan",
     "api_formats": [
       "openai",
       "openai_responses",
@@ -50,6 +51,7 @@
         "id": "api",
         "name": "Pay as you go",
         "base_url": "https://qianfan.baidubce.com",
+        "console": "https://console.bce.baidu.com/iam/#/iam/apikey/list",
         "format_urls": {
           "anthropic": "https://qianfan.baidubce.com/anthropic"
         },
