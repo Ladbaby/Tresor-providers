@@ -51,7 +51,7 @@ PROFILE_KEYS = {"schema", "id", "version", "name", "icon", "category", "summary"
 PROVIDER_KEYS = {"base_url", "api_formats", "format_urls", "format_paths", "auth",
                  "models", "regions", "quota", "console"}
 REGION_KEYS = {"id", "name", "base_url", "api_formats", "format_urls", "format_paths",
-               "models", "unknown_models", "console"}
+               "models", "unknown_models", "console", "quota"}
 AUTH_KEYS = {
     "type", "flow", "client_id", "authorization_url", "token_url", "discovery_url",
     "redirect_port", "redirect_path", "device_auth_url", "device_token_url",
@@ -196,6 +196,13 @@ def validate_region(region, provider, index: int) -> str | None:
         if u is None or u.scheme != "https" or not u.netloc:
             return f"{where}.console must be an https URL, got {rc!r}"
 
+    # A region's allowance declaration is held to the provider's bar. An empty
+    # block is meaningful ("this region has none"), so it is accepted and
+    # normalized away by the daemon rather than reported as a finding.
+    err = validate_quota(region.get("quota"), f"{where}.quota")
+    if err:
+        return err
+
     rid = region.get("id")
     if not isinstance(rid, str) or not rid.strip():
         return f"{where}.id is required"
@@ -264,6 +271,12 @@ def validate_quota(quota, where: str) -> str | None:
     bad = _finding(quota, QUOTA_KEYS, where)
     if bad:
         return bad
+    # An empty block says "no allowance here" — how a region drops a plan-only
+    # declaration the provider inherits. Mirrors QuotaCfg.IsEmpty, which a daemon
+    # treats as nil rather than as a present-but-blank declaration.
+    if not any(quota.get(k) for k in ("url", "currency", "scale", "windows")) \
+            and not quota.get("balance"):
+        return None
     if not isinstance(quota.get("url"), str) or not quota["url"].strip():
         return f"{where}.url is required"
     if "balance" in quota:

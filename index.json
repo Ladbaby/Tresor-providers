@@ -1,6 +1,6 @@
 {
   "schema": "tresor-provider-catalog-v1",
-  "updated": "2026-12-09T12:45:44Z",
+  "updated": "2026-12-09T14:35:40Z",
   "entries": [
     {
       "id": "302ai",
@@ -413,7 +413,7 @@
       "id": "moonshot-kimi",
       "name": "Moonshot Kimi",
       "icon": "kimi",
-      "version": 5,
+      "version": 6,
       "category": "official",
       "summary": {
         "en": "Kimi models from Moonshot."

@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "moonshot-kimi",
-  "version": 5,
+  "version": 6,
   "name": "Moonshot Kimi",
   "icon": "kimi",
   "category": "official",
@@ -61,7 +61,35 @@
           "k3",
           "k3-256k",
           "k3.1-pro"
-        ]
+        ],
+        "quota": {
+          "url": "https://api.kimi.ai/coding/v1/usages",
+          "windows": [
+            {
+              "name": "5 min",
+              "used": "limits.0.detail.remaining",
+              "limit": "limits.0.detail.limit",
+              "resets_at": "limits.0.detail.resetTime",
+              "invert": true,
+              "unit": "requests"
+            },
+            {
+              "name": "5h",
+              "used": "usages.limit_5h.used_ratio%%",
+              "resets_at": "usages.limit_5h.reset_time"
+            },
+            {
+              "name": "week",
+              "used": "usages.limit_7d.used_ratio%%",
+              "resets_at": "usages.limit_7d.reset_time"
+            },
+            {
+              "name": "month",
+              "used": "usages.limit_month_total.used_ratio%%",
+              "resets_at": "usages.limit_month_total.reset_time"
+            }
+          ]
+        }
       },
       {
         "id": "coding-cn",
@@ -78,7 +106,35 @@
           "k3",
           "k3-256k",
           "k3.1-pro"
-        ]
+        ],
+        "quota": {
+          "url": "https://api.kimi.com/coding/v1/usages",
+          "windows": [
+            {
+              "name": "5 min",
+              "used": "limits.0.detail.remaining",
+              "limit": "limits.0.detail.limit",
+              "resets_at": "limits.0.detail.resetTime",
+              "invert": true,
+              "unit": "requests"
+            },
+            {
+              "name": "5h",
+              "used": "usages.limit_5h.used_ratio%%",
+              "resets_at": "usages.limit_5h.reset_time"
+            },
+            {
+              "name": "week",
+              "used": "usages.limit_7d.used_ratio%%",
+              "resets_at": "usages.limit_7d.reset_time"
+            },
+            {
+              "name": "month",
+              "used": "usages.limit_month_total.used_ratio%%",
+              "resets_at": "usages.limit_month_total.reset_time"
+            }
+          ]
+        }
       }
     ],
     "quota": {
