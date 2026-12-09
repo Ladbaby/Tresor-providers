@@ -1,6 +1,6 @@
 {
   "schema": "tresor-provider-catalog-v1",
-  "updated": "2026-12-09T14:35:40Z",
+  "updated": "2026-12-09T14:58:58Z",
   "entries": [
     {
       "id": "302ai",
@@ -732,7 +732,7 @@
       "id": "zai-glm",
       "name": "Z.ai GLM",
       "icon": "zai",
-      "version": 2,
+      "version": 3,
       "category": "official",
       "summary": {
         "en": "Z.ai's GLM models, sold as Zhipu in China."

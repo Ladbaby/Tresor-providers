@@ -1,7 +1,7 @@
 {
   "schema": "tresor-provider-v1",
   "id": "zai-glm",
-  "version": 2,
+  "version": 3,
   "name": "Z.ai GLM",
   "icon": "zai",
   "category": "official",
@@ -34,7 +34,12 @@
     "regions": [
       {
         "id": "api",
-        "name": "Pay as you go · international"
+        "name": "Pay as you go · international",
+        "quota": {
+          "url": "/api/biz/account/query-customer-account-report",
+          "balance": "$data.availableBalance",
+          "currency": "USD"
+        }
       },
       {
         "id": "coding",
@@ -53,7 +58,12 @@
         "id": "api-cn",
         "name": "Pay as you go · China",
         "base_url": "https://open.bigmodel.cn",
-        "console": "https://open.bigmodel.cn/usercenter/proj-mgmt/apikeys"
+        "console": "https://open.bigmodel.cn/usercenter/proj-mgmt/apikeys",
+        "quota": {
+          "url": "/api/biz/account/query-customer-account-report",
+          "balance": "$data.availableBalance",
+          "currency": "CNY"
+        }
       },
       {
         "id": "coding-cn",
