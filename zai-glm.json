@@ -70,6 +70,26 @@
           "glm-4.6v"
         ]
       }
+    ],
+    "quota": {
+      "url": "/api/monitor/usage/quota/limit",
+      "windows": [
+        {
+          "name": "5h",
+          "used": "data.limits[unit=3].percentage%",
+          "resets_at": "data.limits[unit=3].nextResetTime"
+        },
+        {
+          "name": "week",
+          "used": "data.limits[unit=6].percentage%",
+          "resets_at": "data.limits[unit=6].nextResetTime"
+        }
+      ]
+    }
+  },
+  "requires": {
+    "features": [
+      "quota"
     ]
   }
 }

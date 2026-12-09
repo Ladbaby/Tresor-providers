@@ -18,6 +18,39 @@
     "auth": {
       "type": "api_key"
     },
-    "models": []
+    "models": [],
+    "quota": {
+      "url": "https://api.commandcode.ai/alpha/billing/credits",
+      "balance": {
+        "op": "sum",
+        "paths": [
+          "credits.monthlyCredits",
+          "credits.purchasedCredits",
+          "credits.freeCredits"
+        ]
+      },
+      "currency": "USD",
+      "windows": [
+        {
+          "name": "5h",
+          "used": "windowLimits.fiveHour.used",
+          "limit": "windowLimits.fiveHour.cap",
+          "resets_at": "windowLimits.fiveHour.resetAt",
+          "unit": "credits"
+        },
+        {
+          "name": "week",
+          "used": "windowLimits.weekly.used",
+          "limit": "windowLimits.weekly.cap",
+          "resets_at": "windowLimits.weekly.resetAt",
+          "unit": "credits"
+        }
+      ]
+    }
+  },
+  "requires": {
+    "features": [
+      "quota"
+    ]
   }
 }

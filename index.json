@@ -1,6 +1,6 @@
 {
   "schema": "tresor-provider-catalog-v1",
-  "updated": "2026-12-09T11:25:20Z",
+  "updated": "2026-12-09T12:45:44Z",
   "entries": [
     {
       "id": "302ai",
@@ -246,7 +246,10 @@
       "summary": {
         "en": "Command Code's Provider API."
       },
-      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/command-code.json"
+      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/command-code.json",
+      "features": [
+        "quota"
+      ]
     },
     {
       "id": "deepseek",
@@ -370,6 +373,9 @@
         "en": "MiniMax's models. China and the international site are separate accounts with their own keys."
       },
       "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/minimax.json",
+      "features": [
+        "quota"
+      ],
       "regions": [
         {
           "id": "intl",
@@ -532,7 +538,7 @@
       },
       "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/opencode-go.json",
       "features": [
-        "kv.v1"
+        "quota"
       ],
       "needs_plugins": true
     },
@@ -560,7 +566,10 @@
       "summary": {
         "en": "OpenRouter's gateway: one key for many vendors' models."
       },
-      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/openrouter.json"
+      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/openrouter.json",
+      "features": [
+        "quota"
+      ]
     },
     {
       "id": "pipellm",
@@ -729,6 +738,9 @@
         "en": "Z.ai's GLM models, sold as Zhipu in China."
       },
       "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/zai-glm.json",
+      "features": [
+        "quota"
+      ],
       "regions": [
         {
           "id": "api",

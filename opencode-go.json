@@ -17,7 +17,27 @@
     "auth": {
       "type": "api_key"
     },
-    "models": []
+    "models": [],
+    "quota": {
+      "url": "https://opencode.ai/zen/go/v1/usage",
+      "windows": [
+        {
+          "name": "5h",
+          "used": "usage.rolling.percent%",
+          "resets_at": "usage.rolling.resetsAt"
+        },
+        {
+          "name": "week",
+          "used": "usage.weekly.percent%",
+          "resets_at": "usage.weekly.resetsAt"
+        },
+        {
+          "name": "month",
+          "used": "usage.monthly.percent%",
+          "resets_at": "usage.monthly.resetsAt"
+        }
+      ]
+    }
   },
   "plugins": [
     {
@@ -32,7 +52,7 @@
   ],
   "requires": {
     "features": [
-      "kv.v1"
+      "quota"
     ]
   }
 }

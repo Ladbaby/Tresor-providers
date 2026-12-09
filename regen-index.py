@@ -63,16 +63,33 @@ AUTH_KEYS = {
 PLUGIN_KEYS = {"id", "version", "config", "url", "sha256"}
 QUOTA_KEYS = {"url", "balance", "currency", "scale", "windows"}
 QUOTA_WINDOW_KEYS = {"name", "used", "limit", "resets_at", "invert", "unit"}
-# Mirrors QuotaPath in config/quota.go: `$` money, `%` a 0-100 share, digits an
-# index. Anything else — arithmetic, funcs, wildcards — is refused at parse time
-# so a malformed declaration fails here rather than showing a blank balance.
 # Mirrors ParseQuotaPath in internal/config/quota.go: an optional "$" money
 # marker at the start, an optional "%" percentage marker at the END, and dotted
 # segments of letters, digits, "_" or "-". The trailing marker is what a plan's
 # percentage windows are declared with ("…remaining_percent%"), so a regex that
 # only allowed a leading "$" rejected every one of them while the daemon accepted
 # them.
-QUOTA_PATH = re.compile(r"^\$?[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*%?$")
+#
+# A segment is either a key, an index (all digits), or a bracket selector
+# "key[field=value]" that picks the entry of a list whose field holds the value.
+# The selector exists because a vendor's array order is not a contract: z.ai
+# publishes limits[] keyed by unit, minimax publishes model_remains[] keyed by
+# model_name, and both reorder them.
+QUOTA_KEY = r"[A-Za-z0-9_-]+"
+QUOTA_SELECTOR = r"\[" + QUOTA_KEY + r"=" + QUOTA_KEY + r"\]"
+QUOTA_SEGMENT = r"(?:" + QUOTA_KEY + r"(?:" + QUOTA_SELECTOR + r")?)"
+# The two markers are alternatives, not independent options: "$a%" states a value
+# that is both money and a percentage, which the daemon refuses. Written as
+# independent markers the regex accepted it, so the publisher would have let a
+# declaration through that the daemon then rejected.
+QUOTA_DOTTED = QUOTA_SEGMENT + r"(?:\." + QUOTA_SEGMENT + r")*"
+QUOTA_PATH = re.compile(r"^(?:\$" + QUOTA_DOTTED + r"|" + QUOTA_DOTTED + r"%?)$")
+
+# The arithmetic operations a balance may declare, mirroring QuotaOpSum and
+# QuotaOpMinus. A path combines whole paths rather than carrying an operator,
+# because "-" is already legal inside a key.
+QUOTA_OPS = {"sum", "minus"}
+QUOTA_EXPR_KEYS = {"op", "paths"}
 ALIAS_KEYS = {"input_model_id", "output_model_id", "is_regex"}
 REQUIRES_KEYS = {"features", "min_version"}
 
@@ -193,6 +210,48 @@ def validate_region(region, provider, index: int) -> str | None:
     return None
 
 
+def quota_path_finding(value, where: str) -> str | None:
+    """Check one path, in either shape: a plain path or {op, paths}.
+
+    Mirrors QuotaPath.Validate. `sum` and `minus` are the only operations, so an
+    unknown one is a finding here rather than a declaration that looks arithmetic
+    and silently reads nothing.
+    """
+    if isinstance(value, str):
+        if not value.strip():
+            return f"{where} must be a non-empty string"
+        if not QUOTA_PATH.match(value):
+            return (f"{where} {value!r} is not a supported path; use a dotted field "
+                    f"path like $balance_infos.0.total_balance")
+        return None
+
+    if not isinstance(value, dict):
+        return f"{where} must be a path string or an {{op, paths}} object"
+    bad = _finding(value, QUOTA_EXPR_KEYS, where)
+    if bad:
+        return bad
+    op = value.get("op")
+    if op not in QUOTA_OPS:
+        return f"{where}.op {op!r} is not an operation; use 'sum' or 'minus'"
+    paths = value.get("paths")
+    if not isinstance(paths, list):
+        return f"{where}.paths must be a list of path strings"
+    if len(paths) < 2:
+        return f"{where}: {op!r} needs at least two paths, got {len(paths)}"
+    if len(paths) > 8:
+        return f"{where}: {op!r} takes at most 8 paths, got {len(paths)}"
+    for i, operand in enumerate(paths):
+        ow = f"{where}.paths[{i}]"
+        if not isinstance(operand, str) or not QUOTA_PATH.match(operand):
+            return f"{ow} {operand!r} is not a supported path"
+        # A marker belongs on the combined value, not on a component: a sum of
+        # dollars and percentages is not a thing a vendor reports.
+        if operand.startswith("$") or operand.endswith("%"):
+            return (f"{ow} {operand!r} must not carry a $ or % marker; "
+                    f"mark the whole {op} instead")
+    return None
+
+
 def validate_quota(quota, where: str) -> str | None:
     """Mirror QuotaCfg.Validate so a published declaration is one a daemon accepts."""
     if quota is None:
@@ -205,12 +264,14 @@ def validate_quota(quota, where: str) -> str | None:
     if not isinstance(quota.get("url"), str) or not quota["url"].strip():
         return f"{where}.url is required"
     if "balance" in quota:
-        bal = quota["balance"]
-        if not isinstance(bal, str) or not bal.strip():
-            return f"{where}.balance must be a non-empty string"
-        if not QUOTA_PATH.match(bal):
-            return (f"{where}.balance {bal!r} is not a supported path; "
-                    f"use a dotted field path like $balance_infos.0.total_balance")
+        bad = quota_path_finding(quota["balance"], f"{where}.balance")
+        if bad:
+            return bad
+        # An expression has no sibling reply field to read a currency from, so a
+        # currency it needs must be declared outright.
+        if isinstance(quota["balance"], dict) and not quota.get("currency"):
+            return (f"{where}.balance is an expression, which carries no $ marker; "
+                    f"declare {where}.currency explicitly")
     for key in ("currency",):
         if key in quota and not isinstance(quota[key], str):
             return f"{where}.{key} must be a string"
@@ -228,16 +289,29 @@ def validate_quota(quota, where: str) -> str | None:
             return bad
         if not isinstance(w.get("name"), str) or not w["name"].strip():
             return f"{ww}.name is required"
-        if not isinstance(w.get("used"), str) or not QUOTA_PATH.match(w["used"]):
-            return f"{ww}.used must be a supported path"
-        if "resets_at" in w and (not isinstance(w["resets_at"], str)
-                                 or not QUOTA_PATH.match(w["resets_at"])):
-            return f"{ww}.resets_at must be a supported path"
+        if "used" not in w:
+            return f"{ww}.used is required"
+        bad = quota_path_finding(w["used"], f"{ww}.used")
+        if bad:
+            return bad
+        # Summing a window would floor each component at zero, which is meaningful
+        # for a credit pool and wrong for a used/limit pair.
+        if isinstance(w["used"], dict) and w["used"].get("op") == "sum":
+            return f"{ww}.used: 'sum' applies to a balance; use 'minus' on a window"
+        if "limit" in w:
+            bad = quota_path_finding(w["limit"], f"{ww}.limit")
+            if bad:
+                return bad
+            if isinstance(w["limit"], str) and w["limit"].endswith("%"):
+                return f"{ww}.limit must not be a percentage"
+        if "resets_at" in w:
+            bad = quota_path_finding(w["resets_at"], f"{ww}.resets_at")
+            if bad:
+                return bad
         if "invert" in w and not isinstance(w["invert"], bool):
             return f"{ww}.invert must be a boolean"
-        for key in ("limit", "unit"):
-            if key in w and not isinstance(w[key], str):
-                return f"{ww}.{key} must be a string"
+        if "unit" in w and not isinstance(w["unit"], str):
+            return f"{ww}.unit must be a string"
     return None
 
 
@@ -474,6 +548,28 @@ def compare(current: list, fresh: list) -> list[str]:
     return sorted(lines)
 
 
+def run_quota_corpus(path: str) -> int:
+    """Print this implementation's verdict on each path in a JSON corpus.
+
+    The corpus lives in the daemon's repository, and a Go test runs this mode and
+    diffs its verdicts against ParseQuotaPath. The two implementations drifted
+    once and rejected every percentage path for a while; this is what makes a
+    repeat drift impossible to merge rather than merely unlikely.
+    """
+    with open(path, "r", encoding="utf-8") as handle:
+        corpus = json.load(handle)
+    if not isinstance(corpus, list):
+        print(f"error: {path} must hold a JSON list", file=sys.stderr)
+        return 2
+    for entry in corpus:
+        expr = entry.get("path", "")
+        verdict = "accept" if QUOTA_PATH.match(expr) else "reject"
+        # Tab-delimited: a path may legitimately end in a space in this corpus (a
+        # whitespace case), so a space delimiter would swallow it.
+        print(f"{verdict}\t{expr}")
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         description="Regenerate the provider catalog's index.json from the recipes beside it.")
@@ -483,10 +579,17 @@ def main(argv=None) -> int:
                         help="validate and report; write nothing")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL,
                         help="prefix for each entry's url")
+    parser.add_argument("--quota-corpus", metavar="PATH",
+                        help="check the paths in a JSON corpus instead of the recipes, "
+                             "printing one 'accept<TAB><path>' or 'reject<TAB><path>' line each; "
+                             "used to prove the daemon's parser and this one agree")
     args = parser.parse_args(argv)
 
     if args.check and args.dry_run:
         parser.error("--check and --dry-run are mutually exclusive")
+
+    if args.quota_corpus:
+        return run_quota_corpus(args.quota_corpus)
 
     directory = os.path.dirname(os.path.abspath(__file__))
     index_path = os.path.join(directory, "index.json")

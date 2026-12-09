@@ -18,6 +18,22 @@
     "auth": {
       "type": "api_key"
     },
-    "models": []
+    "models": [],
+    "quota": {
+      "url": "https://openrouter.ai/api/v1/credits",
+      "balance": {
+        "op": "minus",
+        "paths": [
+          "data.total_credits",
+          "data.total_usage"
+        ]
+      },
+      "currency": "USD"
+    }
+  },
+  "requires": {
+    "features": [
+      "quota"
+    ]
   }
 }

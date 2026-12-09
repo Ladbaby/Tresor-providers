@@ -39,7 +39,9 @@ release.
 4. If the vendor sells the same provider at several endpoints, declare
    `provider.regions` instead of writing one recipe per endpoint (see
    [Regions](#regions)).
-5. Regenerate `index.json` — do not edit it by hand:
+5. If the vendor reports a remaining allowance, declare `provider.quota` (see
+   [Quota](#quota)) and add `"quota"` to `requires.features`.
+6. Regenerate `index.json` — do not edit it by hand:
 
    ```bash
    ./regen-index.py            # validate every recipe, then write index.json
