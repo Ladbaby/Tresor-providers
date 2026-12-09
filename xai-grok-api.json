@@ -20,7 +20,6 @@
     },
     "models": [
       "grok-4"
-    ],
-    "console": "https://console.x.ai"
+    ]
   }
 }

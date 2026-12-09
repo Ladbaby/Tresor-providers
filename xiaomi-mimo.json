@@ -61,7 +61,6 @@
     ],
     "format_urls": {
       "anthropic": "https://token-plan-cn.xiaomimimo.com/anthropic"
-    },
-    "console": "https://platform.xiaomimimo.com/console/plan-manage?edition=PERSONAL"
+    }
   }
 }

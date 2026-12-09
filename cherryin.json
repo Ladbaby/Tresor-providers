@@ -21,7 +21,6 @@
     "auth": {
       "type": "api_key"
     },
-    "models": [],
-    "console": "https://open.cherryin.ai"
+    "models": []
   }
 }

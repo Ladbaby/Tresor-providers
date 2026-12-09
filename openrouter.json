@@ -18,7 +18,6 @@
     "auth": {
       "type": "api_key"
     },
-    "models": [],
-    "console": "https://openrouter.ai/settings/credits"
+    "models": []
   }
 }

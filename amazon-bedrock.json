@@ -108,7 +108,6 @@
           "anthropic": "https://bedrock-runtime.ap-south-1.amazonaws.com/anthropic"
         }
       }
-    ],
-    "console": "https://console.aws.amazon.com/bedrock"
+    ]
   }
 }

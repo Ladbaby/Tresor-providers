@@ -16,7 +16,6 @@
     "auth": {
       "type": "api_key"
     },
-    "models": [],
-    "console": "https://app.fireworks.ai/account/api-keys"
+    "models": []
   }
 }

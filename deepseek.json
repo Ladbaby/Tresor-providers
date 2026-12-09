@@ -26,7 +26,6 @@
       "deepseek-flash",
       "deepseek-v4-pro"
     ],
-    "console": "https://platform.deepseek.com/usage",
     "quota": {
       "url": "/user/balance",
       "balance": "$balance_infos.0.total_balance"

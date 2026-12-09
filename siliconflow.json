@@ -30,7 +30,6 @@
         "console": "https://cloud.siliconflow.com/account/ak"
       }
     ],
-    "console": "https://cloud.siliconflow.cn/account/ak",
     "quota": {
       "url": "/v1/user/info",
       "balance": "$data.balance"

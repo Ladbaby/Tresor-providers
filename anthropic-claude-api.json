@@ -20,7 +20,6 @@
     "models": [
       "claude-sonnet-5",
       "claude-haiku-4-5"
-    ],
-    "console": "https://platform.claude.com/settings/keys"
+    ]
   }
 }

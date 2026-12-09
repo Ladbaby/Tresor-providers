@@ -20,7 +20,6 @@
       "deepseek/deepseek-v4.1-flash",
       "moonshotai/kimi-k3",
       "z-ai/glm-5.3"
-    ],
-    "console": "https://portal.nousresearch.com"
+    ]
   }
 }

@@ -81,7 +81,6 @@
         ]
       }
     ],
-    "console": "https://platform.kimi.ai/console",
     "quota": {
       "url": "/v1/users/me/balance",
       "balance": "$data.available_balance"

@@ -20,7 +20,6 @@
     },
     "models": [
       "gpt-6-astra"
-    ],
-    "console": "https://platform.openai.com/api-keys"
+    ]
   }
 }

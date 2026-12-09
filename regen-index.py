@@ -22,6 +22,7 @@ script accepts but a daemon would refuse.
 from __future__ import annotations
 
 import argparse
+import collections
 import json
 import os
 import re
@@ -104,6 +105,29 @@ def normalize_category(value) -> str:
 
 def _slug(value: str) -> bool:
     return all(c.isascii() and (c.isalnum() or c in SLUG_EXTRA) for c in value)
+
+
+def find_duplicate_key(text: str) -> str | None:
+    """Return the first key a JSON object repeats, or None.
+
+    json.load keeps only the last occurrence, so a recipe with two "console" keys
+    publishes a value nobody chose. Git makes this easy to produce: an automatic
+    merge inserts each side's field without noticing the other.
+    """
+    found = []
+
+    def hook(pairs):
+        counts = collections.Counter(key for key, _ in pairs)
+        repeated = [key for key, n in counts.items() if n > 1]
+        if repeated:
+            found.extend(repeated)
+        return dict(pairs)
+
+    try:
+        json.loads(text, object_pairs_hook=hook)
+    except json.JSONDecodeError:
+        return None  # reported as invalid JSON by the caller
+    return found[0] if found else None
 
 
 def _finding(obj, allowed: set[str], where: str) -> str | None:
@@ -390,7 +414,17 @@ def generate(directory: str, base_url: str):
         path = os.path.join(directory, name)
         try:
             with open(path, encoding="utf-8") as handle:
-                profile = json.load(handle)
+                text = handle.read()
+        except OSError as exc:
+            failures.append(f"{name}: {exc}")
+            continue
+        duplicated = find_duplicate_key(text)
+        if duplicated:
+            failures.append(f'{name}: key {duplicated!r} appears twice in one object '
+                            f"(JSON keeps only the last, so the earlier value is dead)")
+            continue
+        try:
+            profile = json.loads(text)
         except json.JSONDecodeError as exc:
             failures.append(f"{name}: not valid JSON: {exc}")
             continue
