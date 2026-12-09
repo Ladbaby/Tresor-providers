@@ -83,7 +83,10 @@ QUOTA_SEGMENT = r"(?:" + QUOTA_KEY + r"(?:" + QUOTA_SELECTOR + r")?)"
 # independent markers the regex accepted it, so the publisher would have let a
 # declaration through that the daemon then rejected.
 QUOTA_DOTTED = QUOTA_SEGMENT + r"(?:\." + QUOTA_SEGMENT + r")*"
-QUOTA_PATH = re.compile(r"^(?:\$" + QUOTA_DOTTED + r"|" + QUOTA_DOTTED + r"%?)$")
+# "%" ends a percentage-point path and "%%" a 0-1 ratio, and either may be absent.
+# Written "%{1,2}" rather than "%%?": the latter means one mandatory "%" plus an
+# optional one, which would reject every plain path.
+QUOTA_PATH = re.compile(r"^(?:\$" + QUOTA_DOTTED + r"|" + QUOTA_DOTTED + r"%{0,2})$")
 
 # The arithmetic operations a balance may declare, mirroring QuotaOpSum and
 # QuotaOpMinus. A path combines whole paths rather than carrying an operator,
