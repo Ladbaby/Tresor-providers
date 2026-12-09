@@ -25,6 +25,30 @@
       "deepseek-v4-pro",
       "mistral-large-4",
       "gpt-oss:120b"
+    ],
+    "quota": {
+      "url": "/api/balance",
+      "balance": "$purchased.balance_usd",
+      "currency": "USD",
+      "windows": [
+        {
+          "name": "session",
+          "used": "included.session.remaining_percent%",
+          "resets_at": "included.session.resets_at",
+          "invert": true
+        },
+        {
+          "name": "weekly",
+          "used": "included.weekly.remaining_percent%",
+          "resets_at": "included.weekly.resets_at",
+          "invert": true
+        }
+      ]
+    }
+  },
+  "requires": {
+    "features": [
+      "quota"
     ]
   }
 }

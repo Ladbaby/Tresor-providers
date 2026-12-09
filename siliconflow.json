@@ -32,7 +32,7 @@
     ],
     "quota": {
       "url": "/v1/user/info",
-      "balance": "$data.balance"
+      "balance": "$data.totalBalance"
     }
   },
   "requires": {

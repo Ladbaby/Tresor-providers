@@ -1,6 +1,6 @@
 {
   "schema": "tresor-provider-catalog-v1",
-  "updated": "2026-11-28T07:23:42Z",
+  "updated": "2026-12-09T11:25:20Z",
   "entries": [
     {
       "id": "302ai",
@@ -477,7 +477,10 @@
       "summary": {
         "en": "Ollama's cloud hosted models, reached with an API key from ollama.com."
       },
-      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/ollama-cloud.json"
+      "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/ollama-cloud.json",
+      "features": [
+        "quota"
+      ]
     },
     {
       "id": "openai-chatgpt-api",
@@ -604,6 +607,9 @@
         "en": "StepFun's Step models."
       },
       "url": "https://raw.githubusercontent.com/Ladbaby/Tresor-providers/main/stepfun.json",
+      "features": [
+        "quota"
+      ],
       "regions": [
         {
           "id": "plan",

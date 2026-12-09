@@ -66,7 +66,13 @@ QUOTA_WINDOW_KEYS = {"name", "used", "limit", "resets_at", "invert", "unit"}
 # Mirrors QuotaPath in config/quota.go: `$` money, `%` a 0-100 share, digits an
 # index. Anything else — arithmetic, funcs, wildcards — is refused at parse time
 # so a malformed declaration fails here rather than showing a blank balance.
-QUOTA_PATH = re.compile(r"^(\$|%)?[A-Za-z0-9_]+(\.[A-Za-z0-9_]+|\.[0-9]+)*\$?$")
+# Mirrors ParseQuotaPath in internal/config/quota.go: an optional "$" money
+# marker at the start, an optional "%" percentage marker at the END, and dotted
+# segments of letters, digits, "_" or "-". The trailing marker is what a plan's
+# percentage windows are declared with ("…remaining_percent%"), so a regex that
+# only allowed a leading "$" rejected every one of them while the daemon accepted
+# them.
+QUOTA_PATH = re.compile(r"^\$?[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*%?$")
 ALIAS_KEYS = {"input_model_id", "output_model_id", "is_regex"}
 REQUIRES_KEYS = {"features", "min_version"}
 

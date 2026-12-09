@@ -20,8 +20,8 @@
     },
     "models": [],
     "quota": {
-      "url": "/user/balance",
-      "balance": "$balance_infos.0.total_balance"
+      "url": "https://aihubmix.com/dashboard/billing/remain",
+      "balance": "$total_usage"
     }
   },
   "requires": {

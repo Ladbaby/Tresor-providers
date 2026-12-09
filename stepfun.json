@@ -56,6 +56,16 @@
           "step-3.5-flash"
         ]
       }
+    ],
+    "quota": {
+      "url": "/v1/accounts",
+      "balance": "$balance",
+      "currency": "USD"
+    }
+  },
+  "requires": {
+    "features": [
+      "quota"
     ]
   }
 }
